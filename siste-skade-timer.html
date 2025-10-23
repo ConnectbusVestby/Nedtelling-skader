@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dager siden siste skade</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  h1 {
+    font-size: 4em;
+    margin: 0.2em;
+  }
+  button {
+    margin-top: 1em;
+    padding: 0.6em 1.5em;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background-color: #0078d7;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background-color: #005fa3;
+  }
+</style>
+</head>
+<body>
+  <h1 id="counter">0 dager siden siste skade</h1>
+  <button id="resetBtn">Nullstill</button>
+
+  <script>
+    const counter = document.getElementById('counter');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function updateCounter() {
+      const lastReset = localStorage.getItem('lastReset');
+      if (!lastReset) {
+        localStorage.setItem('lastReset', new Date().toISOString());
+      }
+      const startDate = new Date(localStorage.getItem('lastReset'));
+      const today = new Date();
+      const diffDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+      counter.textContent = `${diffDays} dager siden siste skade`;
+    }
+
+    resetBtn.addEventListener('click', () => {
+      localStorage.setItem('lastReset', new Date().toISOString());
+      updateCounter();
+    });
+
+    updateCounter();
+    setInterval(updateCounter, 60 * 60 * 1000); // oppdater hver time
+  </script>
+</body>
+</html>
